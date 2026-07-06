@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CUNG ỨNG LAO ĐỘNG QUỐC TRUNG</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Be Vietnam Pro', sans-serif;
+        }
+        
+      .hero-pattern {
+    background-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)), url('https://i.pinimg.com/1200x/e6/42/40/e64240b1cb03f6953ebc385b86ec6054.jpg');
+    background-size: cover;
+    background-position: center 20%;
+    background-repeat: no-repeat;
+    height: 60vh; /* full chiều cao màn hình */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    text-align: center;
+    padding: 2rem;
+    position: relative;
+    /* Thêm filrer để làm sáng và nét ảnh nền */
+    filter: brightness(1.0) contrast(1.0);
+}
+        .hero-pattern h1 {
+            font-size: 3rem;
+            font-weight: 700;
+        }
+      
+        .category-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        
+        .job-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+        
+        .stats-item {
+            transition: all 0.3s ease;
+        }
+        
+        .stats-item:hover {
+            transform: scale(1.05);
+        }
+        
+       
+    </style>
+    <link rel="icon" type="image/png" href="./favicon.png">
+    
+</head>
+<body class="bg-black">
+    <!-- Header -->
+    <header class="bg-black shadow-sm sticky top-0 z-50 border-b border-yellow-500">
+    <div class="container mx-auto px-4">
+        <div class="flex justify-between items-center py-3">
+            <!-- Logo -->
+            <div class="flex items-center space-x-3" style="color: #EBC014;">
+                <img src="./favicon.png" alt="logo"
+                    class="h-12 w-auto object-contain rounded-lg shadow-md">
+                <h1 class="text-xl font-bold text-yellow-400">CUNG ỨNG LAO ĐỘNG QUỐC TRUNG</h1>
+            </div>
+
+            <!-- Desktop Navigation -->
+            <nav class="hidden md:flex items-center space-x-6 text-sm font-medium">
+                <a href="#home" class="text-yellow-400 hover:text-yellow-300">Trang chủ</a>
+                <a href="#jobs" class="text-yellow-400 hover:text-yellow-300">Về chúng tôi</a>
+                <a href="#employers" class="text-yellow-400 hover:text-yellow-300">Nhà tuyển dụng</a>
+                <a href="#about" class="text-yellow-400 hover:text-yellow-300">Về chúng tôi</a>
+                <a href="#contact" class="text-yellow-400 hover:text-yellow-300">Liên hệ</a>
+                <a href="#login" class="text-yellow-400 hover:text-yellow-300">Đăng nhập</a>
+                <a href="#register" class="bg-yellow-400 text-black px-3 py-1 rounded hover:bg-yellow-300 transition">
+                    Đăng ký
+                </a>
+            </nav>
+        </div>
+    </div>
+</header>
+
+
+ 
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-button" class="md:hidden text-gray-700">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t py-4 px-4">
+            <div class="flex flex-col space-y-4">
+                <a href="#home" class="text-blue-700 font-medium">Trang chủ</a>
+                <a href="#jobs" class="text-gray-700">Việc làm</a>
+                <a href="#employers" class="text-gray-700">Nhà tuyển dụng</a>
+                <a href="#about" class="text-gray-700">Về chúng tôi</a>
+                <a href="#contact" class="text-gray-700">Liên hệ</a>
+                <div class="flex space-x-4 pt-3">
+                    <a href="#login" class="w-1/2 text-center px-4 py-2 text-yellow-400 hover:bg-gray-800 rounded-md border border-yellow-400">Đăng nhập</a>
+                    <a href="#register" class="w-1/2 text-center px-4 py-2 bg-yellow-500 text-black rounded-md hover:bg-yellow-600">Đăng ký</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-pattern font-bold text-white-600 py-20 md:py-32">
+        <div class="container mx-auto px-4">
+            <div class="max-w-2xl mx-auto text-center pt-32">
+                <h1 class="text-4xl md:text-5xl font-bold mb-6"></h1>
+                <p class="text-xl mb-8">Giải pháp cho Công ty tìm lao động phổ thông nhanh nhất hiện tại</p>
+                
+                <!-- Search Box -->
+                <div class="bg-white rounded-lg p-2 shadow-lg flex flex-col md:flex-row">
+                    <input type="text" placeholder="Cung cấp lao động phổ thông..." class="flex-grow px-4 py-3 text-gray-800 rounded focus:outline-none mb-2 md:mb-0">
+                    <select class="px-4 py-3 text-gray-800 border-l rounded bg-gray-100 focus:outline-none mb-2 md:mb-0 md:border-0">
+                        <option>Tất cả địa điểm</option>
+                        <option>Đồng Nai</option>
+                        <option>Hồ Chí Minh</option>
+                        <option>Bình Dương</option>
+                        <option>Long An</option>
+                        <option>Cần Thơ</option>
+                        <option>Hà Nội</option>
+                    </select>
+                    <a href="https://zalo.me/0387006374" target="_blank"><button class="bg-yellow-500 text-black  px-4 py-3 rounded hover:bg-yellow-500 transition">
+                        LIÊN HỆ NGAY
+                        </button>
+                    </a>
+
+                    
+                    
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="bg-black text-yellow-400 py-8">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6 text-center">
+                <div class="stats-item bg-yellow-600 rounded-lg p-6">
+                    <div class="text-3xl font-bold mb-2"><span class="counter" data-target="999">0</span>+</div>
+                    <div class="text-yellow-300">Công việc</div>
+                </div>
+                <div class="stats-item bg-yellow-600 rounded-lg p-6">
+                    <div class="text-3xl font-bold mb-2"><span class="counter" data-target="20">0</span>+</div>
+                    <div class="text-yellow-100">Nhà tuyển dụng</div>
+                </div>
+                <div class="stats-item bg-yellow-600 rounded-lg p-6">
+                    <div class="text-3xl font-bold mb-2"><span class="counter" data-target="10000">0</span>+</div>
+                    <div class="text-yellow-100">Người lao động</div>
+                </div>
+                <div class="stats-item bg-yellow-600 rounded-lg p-6">
+                    <div class="text-3xl font-bold mb-2"><span class="counter" data-target="6">0</span>+</div>
+                    <div class="text-yellow-100">Tỉnh thành</div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+
+    <!-- Job Categories -->
+ <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12 text-black-900">Dịch Vụ Của Chúng Tôi</h2>
+
+              <!-- Services Section -->
+        <section class="py-16">
+            <div class="container mx-auto px-4">
+                <div class="flex justify-between items-center mb-8">
+                    <h2 class="text-3xl font-bold">CUNG ỨNG - CHO THUÊ LAO ĐỘNG</h2>
+                    <a href="https://laodongquoctrung.netlify.app/" class="text-black-600 hover:text-black-600 font-medium">Xem tất cả <i class="fas fa-arrow-right ml-1"></i></a>
+                </div>
+                
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Service 1 -->
+                    <div class="bg-white rounded-lg overflow-hidden shadow-md hover:shadow-lg transition duration-300">
+                        <a href="https://laodongquoctrung.netlify.app/">
+                            <img src="https://cungunglaodongsilado.com/wp-content/uploads/2024/10/0d4c20ac5cf0a1aef8e1-2-scaled-1.jpg.webp" 
+                                 alt="Dịch vụ dán tem đóng gói sản phẩm" 
+                                 class="w-full h-48 object-cover">
+                            <div class="p-4">
+                                <h3 class="text-lg font-semibold mb-2">Dịch vụ dán tem đóng gói sản phẩm</h3>
+                            </div>
+                        </a>
+                    </div>
+                    
+                    <!-- Service 2 -->
+                    <div class="bg-white rounded-lg overflow-hidden shadow-md hover:shadow-lg transition duration-300">
+                        <a href="https://cungunglaodongsilado.com/gioi-thieu-lao-dong/dich-vu-gioi-thieu-lao-dong/">
+                            <img src="https://cungunglaodongsilado.com/wp-content/uploads/2024/10/Cung-ung-lao-dong-tai-Quang-Nam-1.jpg.webp" 
+                                 alt="Dịch vụ giới thiệu lao động" 
+                                 class="w-full h-48 object-cover">
+                            <div class="p-4">
+                                <h3 class="text-lg font-semibold mb-2">Dịch vụ giới thiệu lao động</h3>
+                            </div>
+                        </a>
+                    </div>
+                    
+                    <!-- Service 3 -->
+                    <div class="bg-white rounded-lg overflow-hidden shadow-md hover:shadow-lg transition duration-300">
+                        <a href="https://cungunglaodongsilado.com/gioi-thieu-lao-dong/cung-ung-nhan-luc-thoi-vu/">
+                            <img src="https://cungunglaodongsilado.com/wp-content/uploads/2024/10/training.jpg.webp" 
+                                 alt="Cung ứng nhân lực thời vụ" 
+                                 class="w-full h-48 object-cover">
+                            <div class="p-4">
+                                <h3 class="text-lg font-semibold mb-2">Cung ứng nhân lực thời vụ</h3>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bốc xếp Section -->
+        <section class="py-16 bg-gray-50">
+            <div class="container mx-auto px-4">
+                <div class="flex justify-between items-center mb-8">
+                    <h2 class="text-3xl font-bold">CUNG ỨNG LAO ĐỘNG BỐC XẾP</h2>
+                    <a href="https://laodongquoctrung.netlify.app/ " class="text-black-600 hover:text-blue-800 font-medium">Xem tất cả <i class="fas fa-arrow-right ml-1"></i></a>
+                </div>
+                
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Service 1 -->
+                    <div class="bg-white rounded-lg overflow-hidden shadow-md hover:shadow-lg transition duration-300">
+                        <a href="https://cungunglaodongsilado.com/cung-ung-lao-dong-boc-xep/nhan-cong-boc-xep-hang-hoa/">
+                            <img src="https://cungunglaodongsilado.com/wp-content/uploads/2024/10/dich-vu-boc-xep-hang-hoa-1.jpg.webp" 
+                                 alt="Nhân công bốc xếp hàng hoá" 
+                                 class="w-full h-48 object-cover">
+                            <div class="p-4">
+                                <h3 class="text-lg font-semibold mb-2">Nhân công bốc xếp hàng hoá</h3>
+                            </div>
+                        </a>
+                    </div>
+                    
+                    <!-- Service 2 -->
+                    <div class="bg-white rounded-lg overflow-hidden shadow-md hover:shadow-lg transition duration-300">
+                        <a href="https://cungunglaodongsilado.com/cung-ung-lao-dong-boc-xep/boc-xep-hang-hoa-gia-re/">
+                            <img src="https://cungunglaodongsilado.com/wp-content/uploads/2024/10/3-1.jpg.webp" 
+                                 alt="Bốc xếp hàng hoá giá rẻ" 
+                                 class="w-full h-48 object-cover">
+                            <div class="p-4">
+                                <h3 class="text-lg font-semibold mb-2">Bốc xếp hàng hoá giá rẻ</h3>
+                            </div>
+                        </a>
+                    </div>
+                    
+                    <!-- Service 3 -->
+                    <div class="bg-white rounded-lg overflow-hidden shadow-md hover:shadow-lg transition duration-300">
+                        <a href="https://cungunglaodongsilado.com/cung-ung-lao-dong-boc-xep/boc-xep-hang-hoa-nhanh-chong/">
+                            <img src="https://cungunglaodongsilado.com/wp-content/uploads/2024/10/chuyen-boc-xep-hang-hoa-6-8028.jpg.webp" 
+                                 alt="Bốc xếp hàng hoá nhanh chóng" 
+                                 class="w-full h-48 object-cover">
+                            <div class="p-4">
+                                <h3 class="text-lg font-semibold mb-2">Bốc xếp hàng hoá nhanh chóng</h3>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Service 1 -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden service-card transition duration-300">
+                    <div class="p-6">
+                        <div class="flex items-center mb-4">
+                            <div class="feature-icon bg-blue-100 text-blue-600 mr-4">
+                                <img src="./HÌNH ẢNH/icon-culd1.jpg" alt="Icon" class="w-10 h-10">
+                            </div>
+                            <h3 class="text-xl font-bold text-blue-900">Cho thuê lao động thời vụ</h3>
+                        </div>
+                        <p class="text-gray-600 mb-4">Chuyên cho thuê lao động thời vụ tại TPHCM, Bình Dương, Đồng Nai, Long An và các tỉnh lân cận, ĐẶC BIỆT: có thể cung ứng và cho thuê lao động thời vụ từ 200-300 lao động/ngày</p>
+                        <a href="./HÌNH ẢNH/icon-culd2.jpg" class="text-blue-600 font-medium hover:text-blue-800 inline-flex items-center">
+
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden service-card transition duration-300">
+                    <div class="p-6">
+                        <div class="flex items-center mb-4">
+                            <div class="feature-icon bg-blue-100 text-blue-600 mr-4">
+                                <img src="https://nhanlucthanhnien.com/storage/uploads/danhmuc/dich-vu-boc-xep-hang-hoa-typeicon.png" alt="Icon" class="w-10 h-10">
+                            </div>
+                            <h3 class="text-xl font-bold text-blue-900">Dịch Vụ Bốc Xếp hàng hóa</h3>
+                        </div>
+                        <p class="text-gray-600 mb-4">Dịch Vụ Bốc Xếp hàng hóa, giá rẻ, Chuyên Nghiệp. Phục Vụ các quận tại TP.HCM và các vùng lân cận. Giá Tốt Nhất Thị Trường. Báo Giá 0387006374. Phục Vụ 24/7</p>
+                        <a href="https://nhanlucthanhnien.com/boc-xep-hang-hoa/" class="text-blue-600 font-medium hover:text-blue-800 inline-flex items-center">
+                            
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden service-card transition duration-300">
+                    <div class="p-6">
+                        <div class="flex items-center mb-4">
+                            <div class="feature-icon bg-blue-100 text-blue-600 mr-4">
+                                <img src="https://nhanlucthanhnien.com/storage/uploads/danhmuc/dich-vu-dan-tem-dong-goi-san-pham-typeicon.png" alt="Icon" class="w-10 h-10">
+                            </div>
+                            <h3 class="text-xl font-bold text-blue-900">Dán Tem Đóng Gói Sản Phẩm</h3>
+                        </div>
+                        <p class="text-gray-600 mb-4">Chuyên nhận thầu in và dán tem đóng gói sản phẩm các loại: tem nhập khẩu, tem phụ, tem sản phẩm...Với nhiều năm kinh nghiệm, chuyên nghiệp, nhanh chóng, rẻ.</p>
+                        <a href="https://nhanlucthanhnien.com/dich-vu-dan-tem-dong-goi-san-pham/" class="text-blue-600 font-medium hover:text-blue-800 inline-flex items-center">
+                            
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Service 4 -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden service-card transition duration-300">
+                    <div class="p-6">
+                        <div class="flex items-center mb-4">
+                            <div class="feature-icon bg-blue-100 text-blue-600 mr-4">
+                                <img src="https://nhanlucthanhnien.com/storage/uploads/danhmuc/cung-ung-nhan-vien-phuc-vu-typeicon.png" alt="Icon" class="w-10 h-10">
+                            </div>
+                            <h3 class="text-xl font-bold text-blue-900">Cung ứng nhân viên phục vụ</h3>
+                        </div>
+                        <p class="text-gray-600 mb-4">Cung ứng nhân viên phục vụ, nhanh chóng, chuyên nghiệp, phục vụ tiệc tại gia,sinh nhật, tất niên, setup nhà hàng, sự kiện và nhân lực liên quan đến nhà hàng</p>
+                        <a href="https://nhanlucthanhnien.com/cung-ung-cho-thue-nhan-vien-phuc-vu/" class="text-blue-600 font-medium hover:text-blue-800 inline-flex items-center">
+                            
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Service 5 -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden service-card transition duration-300">
+                    <div class="p-6">
+                        <div class="flex items-center mb-4">
+                            <div class="feature-icon bg-blue-100 text-blue-600 mr-4">
+                                <img src="https://nhanlucthanhnien.com/storage/uploads/danhmuc/gia-cong-kiem-ke-hang-hoa-typeicon.png" alt="Icon" class="w-10 h-10">
+                            </div>
+                            <h3 class="text-xl font-bold text-blue-900">Gia Công và Kiểm Kê Hàng Hóa</h3>
+                        </div>
+                        <p class="text-gray-600 mb-4">Kiểm kê gia công hàng hóa giúp DN tiết kiệm chi phí Hạn chế được sự lãng phí không đáng có cho các mặt hàng hết hạn, hay hư hại trước khi đưa ra thị trường.</p>
+                        <a href="https://nhanlucthanhnien.com/gia-cong-kiem-ke-hang-hoa/" class="text-blue-600 font-medium hover:text-blue-800 inline-flex items-center">
+                            
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Service 6 -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden service-card transition duration-300">
+                    <div class="p-6">
+                        <div class="flex items-center mb-4">
+                            <div class="feature-icon bg-blue-100 text-blue-600 mr-4">
+                                <img src="https://nhanlucthanhnien.com/storage/uploads/danhmuc/cho-thue-lai-lao-dong-pho-thong-typeicon.png" alt="Icon" class="w-10 h-10">
+                            </div>
+                            <h3 class="text-xl font-bold text-blue-900">Tuyển Dụng Trọn Gói</h3>
+                        </div>
+                        <p class="text-gray-600 mb-4">CHO THUÊ LẠI LAO ĐỘNG :Sx, Điện tử, Bao bì, Gia công linh kiện, thực phẩm,May mặc, Dày da,Gỗ, Cơ khí, Đóng gói, Dán tem, Bốc xếp, Kho,Tạp vụ, Logistic…vv</p>
+                        <a href="https://nhanlucthanhnien.com/tuyen-dung-tron-goi/" class="text-blue-600 font-medium hover:text-blue-800 inline-flex items-center">
+                           
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-12">
+                <a href="https://cungunglaodongquoctrung.netlify.app/" class="inline-block bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-8 rounded-full transition duration-300">
+                    Xem Tất Cả Dịch Vụ
+                </a>
+            </div>
+        </div>
+    </section>
+    <!-- About Section -->
+    <section class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 mb-10 md:mb-0 md:pr-10">
+                    <img src="./GMDD 4.jpg" alt="About Us" class="rounded-lg shadow-lg w-full">
+                </div>
+                <div class="md:w-1/2">
+                    <h2 class="text-2xl font-bold text-blue-900 mb-4">Giới Thiệu</h2>
+                    <h3 class="text-3xl font-bold text-blue-800 mb-6">CUNG ỨNG LAO ĐỘNG QUỐC TRUNG</h3>
+                    <p class="text-gray-600 mb-6">Hoạt động chủ yếu về lĩnh vực giao nhận hàng hoá , bốc xếp hàng hoá , dán tem và đóng gói hoàn thiện sản phẩm, tự hào là một doanh nghiệp trẻ phát triển bền vững.</p>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                        <div class="bg-white p-6 rounded-lg shadow-sm">
+                            <div class="flex items-center mb-3">
+                                <div class="bg-blue-100 text-blue-600 p-2 rounded-full mr-3">
+                                    <i class="fas fa-check"></i>
+                                </div>
+                                <h4 class="font-bold text-blue-900">Dịch Vụ chuyên nghiệp</h4>
+                            </div>
+                            <p class="text-gray-600 text-sm">Đội ngũ nhân viên được đào tạo bài bản, chuyên nghiệp</p>
+                        </div>
+                        <div class="bg-white p-6 rounded-lg shadow-sm">
+                            <div class="flex items-center mb-3">
+                                <div class="bg-blue-100 text-blue-600 p-2 rounded-full mr-3">
+                                    <i class="fas fa-dollar-sign"></i>
+                                </div>
+                                <h4 class="font-bold text-blue-900">Tiết kiệm chi phí</h4>
+                            </div>
+                            <p class="text-gray-600 text-sm">Giải pháp nhân sự giúp doanh nghiệp tiết kiệm tối đa chi phí</p>
+                        </div>
+                        <div class="bg-white p-6 rounded-lg shadow-sm">
+                            <div class="flex items-center mb-3">
+                                <div class="bg-blue-100 text-blue-600 p-2 rounded-full mr-3">
+                                    <i class="fas fa-headset"></i>
+                                </div>
+                                <h4 class="font-bold text-blue-900">Hỗ trợ khách hàng 24/7</h4>
+                            </div>
+                            <p class="text-gray-600 text-sm">Đội ngũ hỗ trợ luôn sẵn sàng giải quyết mọi yêu cầu</p>
+                        </div>
+                        <div class="bg-white p-6 rounded-lg shadow-sm">
+                            <div class="flex items-center mb-3">
+                                <div class="bg-blue-100 text-blue-600 p-2 rounded-full mr-3">
+                                    <i class="fas fa-users"></i>
+                                </div>
+                                <h4 class="font-bold text-blue-900">Nguồn nhân lực dồi dào</h4>
+                            </div>
+                            <p class="text-gray-600 text-sm">Cung ứng từ 200-300 lao động/ngày khi cần</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+  
+    </section>
+    <div class="mt-8 text-center">
+        <h3 class="text-xl font-semibold mb-4">Hỗ trợ trực tuyến</h3>
+        <div class="flex flex-wrap justify-center gap-4">
+            <a href="https://zalo.me/0387006374" class="bg-white text-blue-900 px-4 py-2 rounded-full font-medium flex items-center">
+                <img src="https://nhankiet.vn/styles/website/images/logo/Logo_Zalo.png" alt="Zalo" class="h-6 mr-2"> VP HCM: 0387006374
+            </a>
+        </div>
+    </div>
+</div>
+</section>
+
+
+<!-- Workers Image Section -->
+<section class="py-16 bg-black text-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-yellow-400 mb-4">Đội Ngũ Làm Việc Chuyên Nghiệp</h2>
+                <p class="text-gray-300 max-w-2xl mx-auto">Công nhân lành nghề với nhiều năm kinh nghiệm trong các công trình xây dựng</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                <div>
+                    <img src="./z6774201200235_fe5d5e943f98334fb595029c870179c5.jpg" 
+                         alt="logo" > 
+                         <div class="w-full max-w-md rounded-lg shadow-lg mx-auto">
+                        </div>
+                            
+                </div>
+                <div class="space-y-6">
+                    <div class="flex items-start">
+                        <div class="flex-shrink-0 mt-1 text-yellow-400">
+                            <i class="fas fa-hard-hat text-2xl"></i>
+                        </div>
+                        <div class="ml-4">
+                            <h3 class="text-xl font-semibold mb-2">An Toàn Lao Động</h3>
+                            <p class="text-gray-300">Chúng tôi tuân thủ nghiêm ngặt các quy trình an toàn lao động để đảm bảo sức khỏe cho công nhân</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start">
+                        <div class="flex-shrink-0 mt-1 text-yellow-400">
+                            <i class="fas fa-certificate text-2xl"></i>
+                        </div>
+                        <div class="ml-4">
+                            <h3 class="text-xl font-semibold mb-2">Chứng Chỉ Nghề</h3>
+                            <p class="text-gray-300">Đội ngũ công nhân được đào tạo bài bản và có chứng chỉ nghề đầy đủ</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start">
+                        <div class="flex-shrink-0 mt-1 text-yellow-400">
+                            <i class="fas fa-users text-2xl"></i>
+                        </div>
+                        <div class="ml-4">
+                            <h3 class="text-xl font-semibold mb-2">Kinh Nghiệm Lâu Năm</h3>
+                            <p class="text-gray-300">Nhân công có nhiều năm kinh nghiệm thi công các công trình cao tầng</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Process Section -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold text-gray-800 mb-4">Quy Trình 4 Bước</h2>
+                <p class="text-xl text-gray-600">Triển Khai Nhanh Dịch Vụ</p>
+                <div class="w-20 h-1 bg-yellow-500 mx-auto mt-4"></div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Step 1 -->
+                <div class="process-step text-center p-6">
+                    <div class="step-icon w-16 h-16 bg-gray-200 rounded-full flex items-center justify-center mx-auto mb-4 transition duration-300">
+                        <i class="fas fa-phone-alt text-2xl text-blue-900"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Nhận Cuộc Gọi - Báo Giá</h3>
+                    <p class="text-gray-600">Khách hàng đưa ra yêu cầu về số lượng hàng hóa, thời gian bốc hàng, loại hàng chúng tôi sẽ báo giá</p>
+                </div>
+                
+                <!-- Step 2 -->
+                <div class="process-step text-center p-6">
+                    <div class="step-icon w-16 h-16 bg-gray-200 rounded-full flex items-center justify-center mx-auto mb-4 transition duration-300">
+                        <i class="fas fa-handshake text-2xl text-blue-900"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Thỏa Thuận - Ký Kết</h3>
+                    <p class="text-gray-600">Nếu giá cả hợp lý, 2 bên sẽ thống nhất thời gian, địa điểm và số lượng hàng hóa cần bốc xếp</p>
+                </div>
+                
+                <!-- Step 3 -->
+                <div class="process-step text-center p-6">
+                    <div class="step-icon w-16 h-16 bg-gray-200 rounded-full flex items-center justify-center mx-auto mb-4 transition duration-300">
+                        <i class="fas fa-people-carry text-2xl text-blue-900"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Tiến Hành Bốc Hàng</h3>
+                    <p class="text-gray-600">LAO ĐỘNG QUỐC TRUNG điều phối nhân lực để tiến hàng bốc dỡ hàng hóa trong thời gian nhanh nhất</p>
+                </div>
+                
+                <!-- Step 4 -->
+                <div class="process-step text-center p-6">
+                    <div class="step-icon w-16 h-16 bg-gray-200 rounded-full flex items-center justify-center mx-auto mb-4 transition duration-300">
+                        <i class="fas fa-file-invoice-dollar text-2xl text-blue-900"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Nghiệm Thu - Thanh Toán</h3>
+                    <p class="text-gray-600">Khách hàng kiểm tra lại hàng hóa và tiến hành thanh toán theo hình thức mong muốn</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+   
+    <!-- About Section -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col lg:flex-row items-center">
+                <div class="lg:w-1/2 mb-10 lg:mb-0 lg:pr-10">
+                    <h2 class="text-3xl font-bold text-gray-800 mb-6">CUNG ỨNG LAO ĐỘNG QUỐC TRUNG</h2>
+                    <p class="text-gray-600 mb-6">2 năm không ngừng phát triển, LAO ĐỘNG QUỐC TRUNG không chỉ phát huy tốt về tính <strong>chuyên nghiệp trong từng dịch vụ cung cấp.</strong></p>
+                    <p class="text-gray-600 mb-6">LAO ĐỘNG QUỐC TRUNG đã và đang hướng đến phủ rộng hệ thống <strong>kho bãi công ty khắp khu vực Miền Nam</strong>, tăng đôi số lượng nhân công bốc xếp. Nhằm <strong>đáp ứng đủ nhu cầu "Cần Là Có"</strong> trong vận chuyển cho nhiều doanh nghiệp, người dùng hiện nay.</p>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
+                        <div>
+                            <ul class="space-y-2">
+                                <li class="flex items-center">
+                                    <i class="fas fa-check text-yellow-500 mr-2"></i>
+                                    <span>Bốc Xếp Hàng Hóa</span>
+                                </li>
+                                <li class="flex items-center">
+                                    <i class="fas fa-check text-yellow-500 mr-2"></i>
+                                    <span>Bốc Vác Hàng Nặng</span>
+                                </li>
+                                <li class="flex items-center">
+                                    <i class="fas fa-check text-yellow-500 mr-2"></i>
+                                    <span>Bốc Hàng Ban Đêm</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <div>
+                            <ul class="space-y-2">
+                                <li class="flex items-center">
+                                    <i class="fas fa-check text-yellow-500 mr-2"></i>
+                                    <span>Bốc Hàng Kho Xưởng</span>
+                                </li>
+                                <li class="flex items-center">
+                                    <i class="fas fa-check text-yellow-500 mr-2"></i>
+                                    <span>Chuyển Nhà Trọn Gói</span>
+                                </li>
+                                <li class="flex items-center">
+                                    <i class="fas fa-check text-yellow-500 mr-2"></i>
+                                    <span>Cung Ứng Lao Động</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <p class="text-gray-600 mb-6">Đến với LAO ĐỘNG QUỐC TRUNG, <strong>dịch vụ hoàn toàn trọn gói, giá thành niêm yết và không phát sinh thêm</strong>. Ngoài ra chúng tôi <strong>cam kết đền bù 100% hàng hoá nếu làm hư hỏng</strong> trong quá trình vận chuyển.</p>
+                </div>
+                <div class="lg:w-1/2">
+                    <img src="https://i.pinimg.com/736x/3c/c2/61/3cc2616974af574d103966565eaa82a2.jpg" alt="lAO ĐỘNG QUỐC TRUNG" class="rounded-lg shadow-lg w-full">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="py-16 bg-gray-100">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold text-gray-800 mb-4">Ảnh Chụp Thực Tế</h2>
+                <p class="text-xl text-gray-600">Quá Trình Bốc Xếp</p>
+                <div class="w-20 h-1 bg-yellow-500 mx-auto mt-4"></div>
+            </div>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+                <!-- Gallery items -->
+                <div class="gallery-item rounded-lg overflow-hidden shadow-md">
+                    <img src="https://etruck.vn/wp-content/uploads/2022/07/boc-xep-hang-hoa.jpg" alt="Bốc xếp thực tế" class="w-full h-48 object-cover">
+                </div>
+                <div class="gallery-item rounded-lg overflow-hidden shadow-md">
+                    <img src="https://247expressvn.vn/wp-content/uploads/2020/12/thue-cuu-van-hay-dich-vu-boc-xep.jpg" alt="Bốc xếp thực tế" class="w-full h-48 object-cover">
+                </div>
+                <div class="gallery-item rounded-lg overflow-hidden shadow-md">
+                    <img src="./01.05-VC.jpg" alt="Bốc xếp thực tế" class="w-full h-48 object-cover">
+                </div>
+                <div class="gallery-item rounded-lg overflow-hidden shadow-md">
+                    <img src="./MÁY BAY.jpg" alt="Bốc xếp thực tế" class="w-full h-48 object-cover">
+                </div>
+                <div class="gallery-item rounded-lg overflow-hidden shadow-md">
+                    <img src="./oop.jpg" alt="Bốc xếp thực tế" class="w-full h-48 object-cover">
+                </div>
+                <div class="gallery-item rounded-lg overflow-hidden shadow-md">
+                    <img src="./công trình.jpg" alt="Bốc xếp thực tế" class="w-full h-48 object-cover">
+                </div>
+                <div class="gallery-item rounded-lg overflow-hidden shadow-md">
+                    <img src="./VINCOM PLAZA BIÊN HÒA.jpg" alt="Bốc xếp thực tế" class="w-full h-48 object-cover">
+                </div>
+                <div class="gallery-item rounded-lg overflow-hidden shadow-md">
+                    <img src="./WHITE PVD.jpg" alt="Bốc xếp thực tế" class="w-full h-48 object-cover">
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <a href="#" class="inline-block border-2 border-blue-900 text-blue-900 hover:bg-blue-900 hover:text-white font-bold py-2 px-6 rounded-full transition duration-300">
+                    Xem Thêm Ảnh
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Partners Section -->
+<section class="py-16 bg-gray-100">
+  <div class="container mx-auto px-4">
+    <h2 class="text-3xl font-bold text-center mb-12">Đối Tác Của Chúng Tôi</h2>
+    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-6 place-items-center">
+      <img src="./LOGO_HỮU_SANG-removebg-preview (1).png" alt="Partner Logo" class="w-20 h-20 object-contain transition-transform duration-300 hover:scale-110">
+      <img src="./R1M.jpg" alt="Partner Logo" class="w-20 h-20 object-contain transition-transform duration-300 hover:scale-110">
+      <img src="./ánh kim.jpg" alt="Partner Logo" class="w-20 h-20 object-contain transition-transform duration-300 hover:scale-110">
+      <img src="./ABA.png" alt="Partner Logo" class="w-20 h-20 object-contain transition-transform duration-300 hover:scale-110">
+      <img src="./ISE.jpg" alt="Partner Logo" class="w-20 h-20 object-contain transition-transform duration-300 hover:scale-110">
+      <img src="./trần vũ media.jpg" alt="Partner Logo" class="w-20 h-20 object-contain transition-transform duration-300 hover:scale-110">
+      <img src="./HOÀNG SA VIỆT.jpg" alt="Partner Logo" class="w-20 h-20 object-contain transition-transform duration-300 hover:scale-110">
+    </div>
+  </div>
+</section>
+
+
+
+  
+
+    <!-- Newsletter -->
+    <section class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="max-w-3xl mx-auto text-center bg-white rounded-lg shadow-md p-8">
+                <h2 class="text-2xl font-bold text-gray-800 mb-2">Nhận Thông Báo Ưu Đãi</h2>
+                <p class="text-gray-600 mb-6">Đăng ký email để nhận ưuhàng tuần</p>
+                
+                <form class="flex flex-col sm:flex-row gap-2">
+                    <input type="email" placeholder="Nhập email của bạn" class="flex-grow px-4 py-3 border rounded focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    <button type="submit" class="px-6 py-3 bg-blue-600 text-white rounded hover:bg-blue-700">Đăng ký</button>
+                </form>
+                
+                <div class="flex items-center justify-center mt-6">
+                    <div class="flex items-center mr-4">
+                        <i class="fas fa-shield-alt text-blue-600 mr-2"></i>
+                        <span class="text-sm text-gray-600">Bảo mật thông tin</span>
+                    </div>
+                    <div class="flex items-center">
+                        <i class="fas fa-ban text-blue-600 mr-2"></i>
+                        <span class="text-sm text-gray-600">Không spam email</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row">
+                <div class="md:w-1/2 mb-10 md:mb-0 md:pr-10">
+                    <h2 class="text-3xl font-bold text-gray-800 mb-6">Liên Hệ Với Chúng Tôi</h2>
+                    <p class="text-gray-600 mb-8">Nếu bạn có bất kỳ câu hỏi nào hoặc cần hỗ trợ, vui lòng liên hệ qua các kênh sau:</p>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0 mt-1 text-blue-600">
+                                <i class="fas fa-map-marker-alt text-xl"></i>
+                            </div>
+                            <div class="ml-4">
+                                <h4 class="font-semibold text-gray-800">Địa chỉ văn phòng</h4>
+                                <p class="text-gray-600 mt-1">52 đường Lý Tế Xuyên, phường Hiệp Bình, TP. Hồ Chí Minh</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0 mt-1 text-blue-600">
+                                <i class="fas fa-phone-alt text-xl"></i>
+                            </div>
+                            <div class="ml-4">
+                                <h4 class="font-semibold text-gray-800">Số điện thoại</h4>
+                                <p class="text-gray-600 mt-1">(84) 387 006 374</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0 mt-1 text-blue-600">
+                                <i class="fas fa-envelope text-xl"></i>
+                            </div>
+                            <div class="ml-4">
+                                <h4 class="font-semibold text-gray-800">Email</h4>
+                                <p class="text-gray-600 mt-1">qtrungng2012@gmail.com</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-8">
+                        <h4 class="font-semibold text-gray-800 mb-4">Kết nối với chúng tôi</h4>
+                        <div class="flex space-x-4">
+                            <a href="#" class="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center text-blue-600 hover:bg-blue-200">
+                                <i class="fab fa-facebook-f"></i>
+                            </a>
+                            <a href="#" class="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center text-blue-600 hover:bg-blue-200">
+                                <i class="fab fa-linkedin-in"></i>
+                            </a>
+                            <a href="#" class="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center text-blue-600 hover:bg-blue-200">
+                                <i class="fab fa-youtube"></i>
+                            </a>
+                            <a href="#" class="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center text-blue-600 hover:bg-blue-200">
+                                <i class="fab fa-tiktok"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="md:w-1/2">
+                    <div class="bg-white border border-gray-200 rounded-lg shadow-md p-8">
+                        <h3 class="text-xl font-bold text-gray-800 mb-6">Gửi tin nhắn cho chúng tôi</h3>
+                        
+                        <form>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                                <div>
+                                    <label class="block text-gray-700 mb-2" for="name">Họ tên</label>
+                                    <input type="text" id="name" class="w-full px-4 py-2 border rounded focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                </div>
+                                <div>
+                                    <label class="block text-gray-700 mb-2" for="email">Email</label>
+                                    <input type="email" id="email" class="w-full px-4 py-2 border rounded focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                </div>
+                            </div>
+                            
+                            <div class="mb-4">
+                                <label class="block text-gray-700 mb-2" for="subject">Tiêu đề</label>
+                                <input type="text" id="subject" class="w-full px-4 py-2 border rounded focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            </div>
+                            
+                            <div class="mb-6">
+                                <label class="block text-gray-700 mb-2" for="message">Nội dung</label>
+                                <textarea id="message" rows="4" class="w-full px-4 py-2 border rounded focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+                            </div>
+                            
+                            <button type="submit" class="w-full py-3 bg-blue-600 text-white rounded hover:bg-blue-700">Gửi tin nhắn</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center mb-4">
+                        <div class="w-10 h-10 bg-yellow-500 rounded-full flex items-center justify-center mr-2">
+                            <i class="fas fa-hard-hat text-white text-xl"></i>
+                        </div>
+                        <h1 class="text-xl font-bold text-white">LĐ<span class="text-yellow-400">PT</span></h1>
+                    </div>
+                    <p class="text-gray-400 mb-4">Kết nối lao động phổ thông với nhà tuyển dụng một cách nhanh chóng và hiệu quả</p>
+                    <div class="flex space-x-4">
+                        <a href="#"><i class="fab fa-facebook-f text-gray-400 hover:text-white"></i></a>
+                        <a href="#"><i class="fab fa-twitter text-gray-400 hover:text-white"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in text-gray-400 hover:text-white"></i></a>
+                        <a href="#"><i class="fab fa-youtube text-gray-400 hover:text-white"></i></a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Về Chúng Tôi</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white">Giới thiệu</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Đội ngũ</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Tin tức</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Tuyển dụng</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Liên hệ</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Dành Cho Ứng Viên</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white">Tìm việc làm</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Tạo hồ sơ</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Mẫu CV</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Hướng dẫn</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Chính sách</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Dành Cho Doanh Nghiệp</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white">Đăng tin tuyển dụng</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Tìm ứng viên</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Gói dịch vụ</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Quy định</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Hỗ trợ</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-gray-400 mb-4 md:mb-0">© 2025 laodongquoctrung.vn. Bảo lưu mọi quyền.</p>
+                <div class="space-x-6">
+                    <a href="#" class="text-gray-400 hover:text-white text-sm">Điều khoản sử dụng</a>
+                    <a href="#" class="text-gray-400 hover:text-white text-sm">Chính sách bảo mật</a>
+                    <a href="#" class="text-gray-400 hover:text-white text-sm">Câu hỏi thường gặp</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Button -->
+    <div class="fixed bottom-10 right-6 flex flex-col items-center space-y-3 z-50">
+   
+        <!-- Nút Messenger -->
+<a href="https://www.facebook.com/quoc.trung.610638/" target="_blank"
+   class="fixed bottom-6 right-6 w-14 h-14 rounded-full flex items-center justify-center z-50 
+          transform hover:scale-110 hover:shadow-xl transition-transform duration-300 ">
+  <img src="./CHỐT.png"
+       alt="Messenger" class="w-full h-full object-contain rounded-full shadow-lg  ">
+</a>
+
+
+<!-- Nút Zalo -->
+<div class="relative w-16 h-16">
+  <span class="absolute w-full h-full rounded-full border-4 border-blue-400 animate-ping"></span>
+  <span class="absolute w-full h-full rounded-full border-4 border-blue-400 animate-ping delay-200"></span>
+  <span class="absolute w-full h-full rounded-full border-4 border-blue-400 animate-ping delay-400"></span>
+
+  <a href="https://zalo.me/0387006374"
+     class="absolute top-0 left-0 w-full h-full rounded-full bg-blue-400 flex items-center justify-center z-10 shadow-md hover:scale-110 transition-transform">
+    <img src="./zalo-icon.png" alt="Zalo" class="w-full h-full rounded-full object-cover">
+  </a>
+</div>
+
+<!-- Nút gọi điện với hiệu ứng sóng -->
+<div class="fixed bottom-44 relative w-16 h-16">
+  <!-- Sóng -->
+  <span class="absolute w-full h-full rounded-full border-4 border-blue-400 animate-ping"></span>
+  <span class="absolute w-full h-full rounded-full border-4 border-blue-400 animate-ping delay-200"></span>
+  <span class="absolute w-full h-full rounded-full border-4 border-blue-400 animate-ping delay-400"></span>
+
+  <!-- Nút chính -->
+  <a href="tel:0387006374"
+     class="fixed bottom-44 absolute top-0 left-0 w-full h-full rounded-full bg-blue-500 flex items-center justify-center text-white z-10 shadow-md hover:scale-110 transition-transform">
+    <i class="fas fa-phone text-lg"></i>
+  </a>
+</div>
+
+
+</div>
+
+
+
+    </button>
+    </a>
+            <div class="absolute -top-1 -right-1 w-5 h-5 bg-red-500 rounded-full flex items-center justify-center text-white text-xs animate-ping"></div>
+        </div>
+    </div>
+
+    <script>
+        // Mobile Menu Toggle
+        document.getElementById('mobile-menu-button').addEventListener('click', function() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Counter Animation
+        function animateCounters() {
+            const counters = document.querySelectorAll('.counter');
+            const speed = 200;
+            
+            counters.forEach(counter => {
+                const target = +counter.getAttribute('data-target');
+                const count = +counter.innerText;
+                const increment = target / speed;
+                
+                if(count < target) {
+                    counter.innerText = Math.ceil(count + increment);
+                    setTimeout(animateCounters, 1);
+                } else {
+                    counter.innerText = target;
+                }
+            });
+        }
+        
+        // Initialize counters when stats section is in view
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animateCounters();
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, {threshold: 0.5});
+        
+        observer.observe(document.querySelector('.stats-item'));
+    </script>
+</body>
+</html>
